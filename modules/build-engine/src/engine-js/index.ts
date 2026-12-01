@@ -329,6 +329,7 @@ export async function buildJsEngine(options: Required<buildEngine.Options>): Pro
     }
 
     rollupPlugins.push(rpTypescript({
+        typescript: ts,
         tsconfig: ps.join(engineRoot, 'tsconfig.json'),
         compilerOptions: {
             noEmit: false,
@@ -338,7 +339,9 @@ export async function buildJsEngine(options: Required<buildEngine.Options>): Pro
             module: 'NodeNext',
             skipBuiltinTransformers: true,
         },
-        transformers: (program) => {
+        // The plugin runs @cocos/typescript but declares this callback with upstream
+        // TypeScript types. Keep the adaptation at this boundary, not in our transformers.
+        transformers: ((program: ts.Program): ts.CustomTransformers => {
             const tsTransformers: Array<ts.TransformerFactory<ts.SourceFile>> = [];
 
             // The order of ts transformers is important, don't change the order if you don't know what you are doing.
@@ -375,7 +378,7 @@ export async function buildJsEngine(options: Required<buildEngine.Options>): Pro
             return {
                 before: tsTransformers,
             };
-        }
+        }) as unknown as NonNullable<Parameters<typeof rpTypescript>[0]>['transformers'],
     }));
 
     rollupPlugins.push(

@@ -1,5 +1,11 @@
 # Change Log - @cocos/ccbuild
 
+## 2.3.22
+
+### Patch Changes
+
+- Isolate WASM subpackage SystemJS transforms from external Babel configuration and supply the module filename to avoid preset filename errors.
+
 ## 2.3.21
 
 ### Patch Changes
