@@ -1,5 +1,11 @@
 # Change Log - @cocos/ccbuild
 
+## 2.3.24
+
+### Patch Changes
+
+- fix: isolate WASM subpackage transforms from external Babel config
+
 ## 2.3.22
 
 ### Patch Changes
