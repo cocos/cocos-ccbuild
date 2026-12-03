@@ -416,7 +416,9 @@ export class EngineBuilder {
             }
         };
         const res = babel.parseSync(code, {
+            filename: file,
             configFile: false,
+            babelrc: false,
             plugins: [
                 [pluginSyntaxTS],
                 [syntaxDecorators, {
@@ -500,7 +502,9 @@ export class EngineBuilder {
         // eslint-disable-next-line @typescript-eslint/no-this-alias
         const self = this;
         const transformResult = babel.transformSync(code, {
+            filename: file,
             configFile: false,
+            babelrc: false,
             plugins: [
                 [pluginSyntaxTS],
                 [syntaxDecorators, {

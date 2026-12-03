@@ -83,6 +83,9 @@ const dtsFiles = glob.sync(formatPath(ps.join(deployDir, '**/*.d.ts')));
 for (const file of dtsFiles) {
     const code = fs.readFileSync(file, 'utf8');
     const res = babel.transformSync(code, {
+        filename: file,
+        configFile: false,
+        babelrc: false,
         plugins: [
             [pluginSyntaxTS],
             {
@@ -113,6 +116,9 @@ const jsFiles = glob.sync(formatPath(ps.join(deployDir, '**/*.js')));
 for (const file of jsFiles) {
     const code = fs.readFileSync(file, 'utf8');
     const res = babel.transformSync(code, {
+        filename: file,
+        configFile: false,
+        babelrc: false,
         plugins: [
             {
                 visitor: {

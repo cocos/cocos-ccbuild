@@ -51,6 +51,9 @@ export function rpNamedChunk(): rollup.Plugin {
             // Input format: System.register([], function(){...});
             // Output format: transformResult.code 为 System.register('chunk_id', [], function(){...});
             const transformResult = await babel.transformAsync(code, {
+                filename: chunk.fileName,
+                configFile: false,
+                babelrc: false,
                 sourceMaps: true,
                 compact: false,
                 plugins: [[toNamedRegister, { name: chunkId }]],

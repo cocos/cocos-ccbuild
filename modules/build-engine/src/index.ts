@@ -307,6 +307,9 @@ export namespace buildEngine {
     export async function transform(code: string, moduleOption: ModuleFormat, loose?: boolean): Promise<{ code: string; }> {
         const babelFormat = moduleOptionsToBabelEnvModules(moduleOption);
         const babelFileResult = await babel.core.transformAsync(code, {
+            filename: 'ccbuild-transform.js',
+            configFile: false,
+            babelrc: false,
             presets: [[babel.presets.presetEnv, { modules: babelFormat, loose: loose ?? true } as babel.presets.presetEnv.Options]],
         });
         if (!babelFileResult || !babelFileResult.code) {
