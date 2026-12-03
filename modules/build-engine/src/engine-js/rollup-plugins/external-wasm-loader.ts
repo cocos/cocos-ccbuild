@@ -222,6 +222,10 @@ class ExternalWasmModuleBundler {
         }
         const systemJsModuleId = externalOrigin + ps.relative(this._options.externalRoot, id).replace(/\\/g, '/');
         const res = babel.transformSync(code, {
+            filename: id,
+            // Internal module conversion must not inherit engine or project Babel configuration.
+            configFile: false,
+            babelrc: false,
             compact: true,  // remove error log
             plugins: [
                 [pluginTransformSystemJSModule, {

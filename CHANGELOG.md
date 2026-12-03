@@ -1,10 +1,22 @@
 # Change Log - @cocos/ccbuild
 
-## 2.3.24
+## 2.3.25
 
 ### Patch Changes
 
 - Support dynamic register platform
+
+## 2.3.24
+
+### Patch Changes
+
+- fix: isolate WASM subpackage transforms from external Babel config
+
+## 2.3.22
+
+### Patch Changes
+
+- Isolate WASM subpackage SystemJS transforms from external Babel configuration and supply the module filename to avoid preset filename errors.
 
 ## 2.3.21
 
