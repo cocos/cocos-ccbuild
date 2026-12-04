@@ -49,6 +49,8 @@ declare module "@cocos/ccbuild" {
             thisDotThreshold?: number;
         }
         export interface Options {
+            /** Serializable definitions, scoped to this build including asynchronous queries. */
+            platformDefinitions?: Modularize.PlatformDefinition[];
             /**
              * 引擎仓库目录。
              */
@@ -313,7 +315,7 @@ declare module "@cocos/ccbuild" {
         export namespace ConstantManager {
             export type PlatformType = Modularize.PlatformType;
             export type IPlatformConfig = {
-                [key in PlatformType]: boolean;
+                [key in Modularize.BuiltinPlatformType]: boolean;
             };
             export interface IInternalFlagConfig {
                 SERVER_MODE: boolean;
@@ -14985,14 +14987,15 @@ declare module "@cocos/ccbuild" {
     export namespace Modularize {
         export type MinigamePlatformConfig = {
             [key in Lowercase<keyof typeof MinigamePlatform>]?: string;
-        };
+        } & Record<string, string | undefined>;
         export type NativePlatformConfig = {
             [key in Lowercase<keyof typeof NativePlatform>]?: string;
-        };
+        } & Record<string, string | undefined>;
         export type WebPlatformConfig = {
             [key in Lowercase<keyof typeof WebPlatform>]?: string;
-        };
-        export type PlatformType = Uppercase<keyof typeof WebPlatform | keyof typeof MinigamePlatform | keyof typeof NativePlatform> | "HTML5" | "NATIVE" | "NODEJS" | "INVALID_PLATFORM";
+        } & Record<string, string | undefined>;
+        export type BuiltinPlatformType = Uppercase<keyof typeof WebPlatform | keyof typeof MinigamePlatform | keyof typeof NativePlatform> | "HTML5" | "NATIVE" | "NODEJS" | "INVALID_PLATFORM";
+        export type PlatformType = BuiltinPlatformType | (string & {});
         export interface ModuleConfig {
             [key: string]: unknown;
             /**
@@ -15132,6 +15135,37 @@ declare module "@cocos/ccbuild" {
             WEB_MOBILE = 1,
             WEB_DESKTOP = 2
         }
+        export function validatePlatformDefinitions(values: readonly PlatformDefinition[]): PlatformDefinition[];
+        /** Register one platform. Equal repeated registrations are reference-counted. */
+        export function registerPlatform(value: PlatformDefinition): DisposePlatform;
+        /** Register multiple platforms atomically and dispose them as a group. */
+        export function registerPlatformDefinitions(values: readonly PlatformDefinition[]): DisposePlatform;
+        export function getPlatformDefinitions(): PlatformDefinition[];
+        export function withPlatformDefinitions<T>(values: readonly PlatformDefinition[], action: () => T): T;
+        export function getPlatformCategory(id: string): PlatformDefinition["category"] | undefined;
+        /** Shared by source builds and versioned package backports. Mutates a freshly parsed config only. */
+        export function extendPlatformConstants(config: Record<string, PlatformConstant>, values?: PlatformDefinition[]): void;
+        export function getPlatformModuleOverrides(engine: string, platform: string | undefined, values?: PlatformDefinition[]): Record<string, string>;
+        /** Serializable engine-platform definition. */
+        export interface PlatformDefinition {
+            id: string;
+            category: "web" | "minigame" | "native";
+            /** Runtime-based games use RUNTIME_BASED instead of MINIGAME. */
+            runtimeMode?: "web" | "minigame" | "runtime" | "native";
+            /** Virtual PAL specifier -> engine-relative implementation. */
+            moduleOverrides?: Record<string, string>;
+        }
+        export type DisposePlatform = () => void;
+        /** Feature level consumed by platform plugin hosts. */
+        export const platformRegistryVersion = 3;
+        export interface PlatformConstant {
+            comment: string;
+            type: "boolean" | "number";
+            value: boolean | number | string;
+            internal: boolean;
+            ccGlobal?: boolean;
+            dynamic?: boolean;
+        }
     }
     export namespace dtsBundler {
         export function build(options: Options): Promise<boolean>;
@@ -15140,6 +15174,11 @@ declare module "@cocos/ccbuild" {
             outDir: string;
         }
     }
+    export import registerPlatform = Modularize.registerPlatform;
+    export import registerPlatformDefinitions = Modularize.registerPlatformDefinitions;
+    export import getPlatformDefinitions = Modularize.getPlatformDefinitions;
+    export import PlatformDefinition = Modularize.PlatformDefinition;
+    export import DisposePlatform = Modularize.DisposePlatform;
     export namespace __private {
         export type ___node_modules_babel_types_lib_index__NodeTypesWithoutComment = Transformer.babel.core.types.Node["type"] | keyof Transformer.babel.core.types.Aliases;
         export interface ___node_modules_babel_types_lib_index__BaseNode {
