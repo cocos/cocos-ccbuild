@@ -1,5 +1,11 @@
 # Change Log - @cocos/ccbuild
 
+## 2.3.26
+
+### Patch Changes
+
+- fix: isolate internal Babel transforms from external configuration
+
 ## 2.3.25
 
 ### Patch Changes
