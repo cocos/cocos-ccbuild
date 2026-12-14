@@ -215,6 +215,9 @@ export async function buildJsEngine(options: Required<buildEngine.Options>): Pro
     const { fieldDecorators, editorDecorators } = statsQuery.getOptimizeDecorators();
 
     const babelOptions: RollupBabelInputPluginOptions & BabelOverrides = {
+        // Internal engine transforms use the presets and plugins configured below.
+        configFile: false,
+        babelrc: false,
         babelHelpers: 'bundled',
         extensions: ['.js', '.ts'],
         exclude: [
