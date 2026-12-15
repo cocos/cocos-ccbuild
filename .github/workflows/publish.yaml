@@ -28,3 +28,4 @@ jobs:
           token: ${{ secrets.NPM_PUBLISH }}
           registry: "https://registry.npmjs.org"
           package: deploy
+          tag: ${{ github.event.release.prerelease && 'beta' || 'latest' }}
