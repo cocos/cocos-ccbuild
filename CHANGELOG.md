@@ -4,15 +4,7 @@
 
 ### Patch Changes
 
-- fix: isolate internal Babel transforms from external configuration
-
-## 2.3.25
-
-### Patch Changes
-
-- Support dynamic register platform
-
-## 2.3.24
+- fix: isolate internal Babel transforms from external configuration## 2.3.24
 
 ### Patch Changes
 
